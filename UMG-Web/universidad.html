@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Web - Universidad Mariano Gálvez</title>
+    <link rel="stylesheet" href="css/universidad.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎓 Mi UMG en Línea</div>
+        <div class="nav-links">
+            <button onclick="mostrarPantalla('login')" class="btn-nav">Inicio</button>
+            <button onclick="cerrarSesion()" class="btn-nav" id="btnSalir" style="display: none;">Salir</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="pantalla-login" class="screen active">
+            <div class="login-container">
+                <div class="login-box student-box">
+                    <h2>👨‍🎓 Portal Estudiantil</h2>
+                    <p>Consulta tus saldos y paga en línea con tarjeta.</p>
+                    <div class="input-group">
+                        <input type="text" id="loginCarnet" placeholder="No. de Carnet (Ej. 0901-26-1234)">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="loginPassAlumno" placeholder="Contraseña asignada">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginEstudiante()">Ingresar como Alumno</button>
+                    <div id="loginAlumnoError" class="alert alert-error" style="display:none;"></div>
+                </div>
+
+                <div class="login-box admin-box">
+                    <h2>👩‍💻 Portal Administrativo</h2>
+                    <p>Acceso exclusivo para Secretaría General.</p>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" placeholder="Clave de acceso">
+                    </div>
+                    <button class="btn btn-secondary" onclick="loginAdmin()">Ingresar a Secretaría</button>
+                    <div id="loginAdminError" class="alert alert-error" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pantalla-alumno" class="screen">
+            <div class="dashboard-header">
+                <h1 id="lblNombreAlumno">Cargando...</h1>
+                <p id="lblCarreraAlumno">Cargando...</p>
+            </div>
+
+            <div class="debt-card">
+                <h3>Estado de Cuenta Actual</h3>
+                <div class="debt-amount" id="lblDeudaTotal">Q 0.00</div>
+                <div id="areaPago" style="display: none; margin-top: 20px;">
+                    <hr>
+                    <h4>💳 Pasarela de Pago Seguro UMG</h4>
+                    <p style="font-size: 13px; color: #666;">Conectado a la red de Bancafé (5% de recargo por servicio)</p>
+                    <div class="card-form">
+                        <input type="text" id="tarjetaNum" placeholder="Número de Tarjeta (16 dígitos sin guiones)" maxlength="16" class="input-full">
+                        <div class="card-row">
+                            <input type="text" id="tarjetaMes" placeholder="Mes (MM)" maxlength="2">
+                            <input type="text" id="tarjetaAnio" placeholder="Año (AA)" maxlength="2">
+                            <input type="password" id="tarjetaCVV" placeholder="CVV" maxlength="4">
+                        </div>
+                        <button class="btn btn-success" onclick="procesarPagoTarjeta()">Procesar Pago con Bancafé</button>
+                    </div>
+                    <div id="pagoExito" class="alert alert-success" style="display:none; margin-top: 15px;"></div>
+                </div>
+                <div id="areaSolvente" style="display: none; margin-top: 20px; color: #27ae60; font-weight: bold;">
+                    ✅ Te encuentras oficialmente solvente.
+                </div>
+            </div>
+        </div>
+
+        <div id="pantalla-admin" class="screen">
+            <div class="dashboard-header" style="border-left-color: #002244;">
+                <h1>Administración Académica</h1>
+                <p>Gestión de Matrículas y Control de Pagos</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>👤 Inscribir Estudiante</h3>
+                    <form id="formAlumno">
+                        <div class="input-group"><input type="text" id="regCarnet" required placeholder="Carnet (Ej. 0901-26-5555)"></div>
+                        <div class="input-group"><input type="text" id="regNombre" required placeholder="Nombre Completo"></div>
+                        <div class="input-group"><input type="text" id="regCarrera" required placeholder="Carrera"></div>
+                        <button type="submit" class="btn btn-primary">Registrar en Nube</button>
+                    </form>
+                    <div id="logAlumno" class="alert" style="display:none; margin-top: 15px;"></div>
+                </div>
+
+                <div class="card">
+                    <h3>💸 Cargar Deuda</h3>
+                    <form id="formCuota">
+                        <div class="input-group"><input type="text" id="cuotaCarnet" required placeholder="Carnet del Alumno"></div>
+                        <div class="input-group">
+                            <select id="cuotaConcepto" required style="width: 100%; padding: 12px; border-radius: 5px; border: 1px solid #ccc;">
+                                <option value="Inscripción">Inscripción</option>
+                                <option value="Mensualidad Junio">Mensualidad Junio</option>
+                                <option value="Mensualidad Julio">Mensualidad Julio</option>
+                                <option value="Laboratorio">Laboratorio</option>
+                            </select>
+                        </div>
+                        <div class="input-group"><input type="number" id="cuotaMonto" step="0.01" required placeholder="Monto (Q)"></div>
+                        <button type="submit" class="btn btn-secondary">Generar Cobro</button>
+                    </form>
+                    <div id="logCuota" class="alert" style="display:none; margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/universidad.js"></script>
+</body>
+</html>
